@@ -1,15 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 
 <head>
     <meta charset="utf-8">
-    <title>Logistica - Shipping Company Website Template</title>
+    <title>Logistica - IoT Depo Otomasyonu & Teklif Al</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
-
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
 
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,30 +15,15 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
+    <!-- Customized Bootstrap & Template Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
 </head>
 
 <body>
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
-        </div>
-    </div>
-    <!-- Spinner End -->
-
-
-    <!-- Navbar Start -->
+       <!-- Ortak Navbar Start -->
     <nav class="navbar navbar-expand-lg bg-white navbar-light shadow border-top border-5 border-primary sticky-top p-0">
-        <a href="index.html" class="navbar-brand bg-primary d-flex align-items-center px-4 px-lg-5">
+        <a href="index.html" class="navbar-brand bg-primary d-flex align-items-center px-4">
             <h2 class="mb-2 text-white">Logistica</h2>
         </a>
         <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -51,171 +31,171 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="navbar-nav ms-auto p-4 p-lg-0">
-                <a href="index.html" class="nav-item nav-link">Home</a>
-                <a href="about.html" class="nav-item nav-link">About</a>
-                <a href="service.html" class="nav-item nav-link">Services</a>
+                <a href="index.html" class="nav-item nav-link ">Ana Sayfa</a>
+                <a href="about.html" class="nav-item nav-link">Hakkımızda</a>
+                <a href="misyon-vizyon.html" class="nav-item nav-link">Misyon-Vizyon</a>
                 <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
+                    <a href="service.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Hizmetlerimiz</a>
                     <div class="dropdown-menu fade-up m-0">
-                        <a href="price.html" class="dropdown-item">Pricing Plan</a>
-                        <a href="feature.html" class="dropdown-item">Features</a>
-                        <a href="quote.html" class="dropdown-item active">Free Quote</a>
-                        <a href="team.html" class="dropdown-item">Our Team</a>
-                        <a href="testimonial.html" class="dropdown-item">Testimonial</a>
-                        <a href="404.html" class="dropdown-item">404 Page</a>
+                        <a href="urun-detay.html?id=1" class="dropdown-item">Karayolu & Soğuk Zincir</a>
+                        <a href="urun-detay.html?id=2" class="dropdown-item">IoT Akıllı Depo Yönetimi</a>
+                        <a href="urun-detay.html?id=3" class="dropdown-item">Denizyolu & Konteyner</a>
+                        <hr class="dropdown-divider">
+                        <a href="service.html" class="dropdown-item fw-bold">Tüm Hizmetlerimiz</a>
                     </div>
                 </div>
-                <a href="contact.html" class="nav-item nav-link">Contact</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Birimlerimiz</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="team.html" class="dropdown-item">Filo Operasyon Merkezi</a>
+                        <a href="feature.html" class="dropdown-item">Uluslararası Gümrükleme</a>
+                        <a href="quote.html" class="dropdown-item">IoT Depo Otomasyonu</a>
+                    </div>
+                </div>
+                <a href="charts.html" class="nav-item nav-link">Sayılarla Biz</a>
+                <a href="contact.html" class="nav-item nav-link">İletişim</a>
             </div>
-            <h4 class="m-0 pe-lg-5 d-none d-lg-block"><i class="fa fa-headphones text-primary me-3"></i>+012 345 6789</h4>
+            <a href="admin/index.html" class="btn btn-primary py-2 px-3 me-lg-3 d-none d-lg-block">
+                <i class="fa fa-user-shield me-1"></i>Yönetici
+            </a>
         </div>
     </nav>
-    <!-- Navbar End -->
-
+    <!-- Ortak Navbar End -->
 
     <!-- Page Header Start -->
-    <div class="container-fluid page-header py-5" style="margin-bottom: 6rem;">
+    <div class="container-fluid page-header py-5" style="margin-bottom: 4rem;">
         <div class="container py-5">
-            <h1 class="display-3 text-white mb-3 animated slideInDown">Quote</h1>
-            <nav aria-label="breadcrumb animated slideInDown">
+            <h1 class="display-3 text-white mb-3">IoT Depo Otomasyonu & Teklif</h1>
+            <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
-                    <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
-                    <li class="breadcrumb-item text-white active" aria-current="page">Quote</li>
+                    <li class="breadcrumb-item"><a class="text-white" href="index.html">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item text-white">Birimlerimiz</li>
+                    <li class="breadcrumb-item text-white active" aria-current="page">IoT Depo & Teklif Al</li>
                 </ol>
             </nav>
         </div>
     </div>
     <!-- Page Header End -->
 
-
-    <!-- Quote Start -->
+    <!-- IoT Birimi & Online Teklif Formu Start -->
     <div class="container-xxl py-5">
-        <div class="container py-5">
+        <div class="container py-3">
             <div class="row g-5 align-items-center">
-                <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
-                    <h6 class="text-secondary text-uppercase mb-3">Get A Quote</h6>
-                    <h1 class="mb-5">Request A Free Qoute!</h1>
-                    <p class="mb-5">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo erat amet</p>
-                    <div class="d-flex align-items-center">
-                        <i class="fa fa-headphones fa-2x flex-shrink-0 bg-primary p-3 text-white"></i>
-                        <div class="ps-4">
-                            <h6>Call for any query!</h6>
-                            <h3 class="text-primary m-0">+012 345 6789</h3>
+                <!-- Sol: Birim Bilgisi -->
+                <div class="col-lg-5">
+                    <h6 class="text-secondary text-uppercase mb-3">IoT Depo Otomasyon Birimi</h6>
+                    <h1 class="mb-4">Hızlı Navlun ve Akıllı Depo Teklifi Alın</h1>
+                    <p class="mb-4">Ağırlık sensörlü akıllı raflar, AGV otonom palet taşıyıcılar ve soğuk zincir telemetri çözümlerimizle deponuzu ve sevkiyatlarınızı uçtan uca dijitalleştiriyoruz.</p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="fa fa-check text-primary me-2"></i>RFID ve Barkod Destekli Anlık Stok Takibi</li>
+                        <li class="mb-2"><i class="fa fa-check text-primary me-2"></i>-25°C / +15°C Sıcaklık ve Nem Uyarı Sistemi</li>
+                        <li class="mb-2"><i class="fa fa-check text-primary me-2"></i>2 Saat İçinde Özelleştirilmiş Fiyatlandırma</li>
+                    </ul>
+                    <div class="d-flex align-items-center bg-light p-3 rounded border-start border-4 border-primary">
+                        <i class="fa fa-headphones fa-2x flex-shrink-0 bg-primary p-3 text-white rounded"></i>
+                        <div class="ps-3">
+                            <h6 class="mb-1">7/24 Operasyon Destek Hattı</h6>
+                            <h5 class="text-primary m-0">+90 (262) 555 01 41</h5>
                         </div>
                     </div>
                 </div>
+
+                <!-- Sağ: Teklif Formu -->
                 <div class="col-lg-7">
-                    <div class="bg-light text-center p-5 wow fadeIn" data-wow-delay="0.5s">
-                        <form>
+                    <div class="bg-light text-center p-5 rounded shadow-sm">
+                        <h4 class="mb-4">Ücretsiz Teklif Formu</h4>
+                        <form id="teklifForm">
                             <div class="row g-3">
                                 <div class="col-12 col-sm-6">
-                                    <input type="text" class="form-control border-0" placeholder="Your Name" style="height: 55px;">
+                                    <input type="text" class="form-control border-0" placeholder="Adınız / Firma Adı" style="height: 55px;" required>
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <input type="email" class="form-control border-0" placeholder="Your Email" style="height: 55px;">
+                                    <input type="email" class="form-control border-0" placeholder="Kurumsal E-Posta" style="height: 55px;" required>
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <input type="text" class="form-control border-0" placeholder="Your Mobile" style="height: 55px;">
+                                    <input type="tel" class="form-control border-0" placeholder="Telefon Numarası" style="height: 55px;" required>
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <select class="form-select border-0" style="height: 55px;">
-                                        <option selected>Select A Freight</option>
-                                        <option value="1">Freight 1</option>
-                                        <option value="2">Freight 2</option>
-                                        <option value="3">Freight 3</option>
+                                    <select class="form-select border-0" style="height: 55px;" required>
+                                        <option value="" selected disabled>Hizmet Türü Seçiniz</option>
+                                        <option value="Akıllı Depo">IoT Akıllı Depo Kiralama</option>
+                                        <option value="Karayolu">Uluslararası Karayolu Taşımacılığı</option>
+                                        <option value="Denizyolu">Denizyolu & Konteyner</option>
+                                        <option value="Soğuk Zincir">Soğuk Zincir Sevkiyatı</option>
                                     </select>
                                 </div>
                                 <div class="col-12">
-                                    <textarea class="form-control border-0" placeholder="Special Note"></textarea>
+                                    <textarea class="form-control border-0" rows="3" placeholder="Yük ağırlığı (ton/palet), çıkış-varış noktası veya depo m² ihtiyacı..." required></textarea>
                                 </div>
                                 <div class="col-12">
-                                    <button class="btn btn-primary w-100 py-3" type="submit">Submit</button>
+                                    <button class="btn btn-primary w-100 py-3" type="submit">Teklif Talebini Gönder</button>
                                 </div>
                             </div>
                         </form>
+                        <div id="teklifSonuc" class="alert alert-success mt-3 mb-0 d-none">
+                            Teklif talebiniz kaydedildi! Fiyatlandırma ekibimiz en kısa sürede dönüş yapacaktır.
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Quote End -->
-        
+    <!-- IoT Birimi & Online Teklif Formu End -->
 
-    <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-light footer pt-5 wow fadeIn" data-wow-delay="0.1s" style="margin-top: 6rem;">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Address</h4>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
-                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
-                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
-                    <div class="d-flex pt-2">
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+    <!-- Ortak Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-3">Logistica Hakkında</h4>
+                    <p class="small text-light-50 mb-3">IoT tabanlı akıllı depo sistemleri, soğuk zincir filosu ve uluslararası taşımacılık ağıyla uçtan uca tedarik zinciri çözümleri sunan kurumsal lojistik platformu.</p>
+                    <div class="d-flex pt-1">
+                        <a class="btn btn-outline-light btn-social" href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Services</h4>
-                    <a class="btn btn-link" href="">Air Freight</a>
-                    <a class="btn btn-link" href="">Sea Freight</a>
-                    <a class="btn btn-link" href="">Road Freight</a>
-                    <a class="btn btn-link" href="">Logistic Solutions</a>
-                    <a class="btn btn-link" href="">Industry solutions</a>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-3">İletişim & Açık Adres</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>GOSB Lojistik Üssü, İhsan Dede Cad. No: 41, 41400 Gebze / Kocaeli</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+90 (262) 555 01 41</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>operasyon@logistica.com.tr</p>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Quick Links</h4>
-                    <a class="btn btn-link" href="">About Us</a>
-                    <a class="btn btn-link" href="">Contact Us</a>
-                    <a class="btn btn-link" href="">Our Services</a>
-                    <a class="btn btn-link" href="">Terms & Condition</a>
-                    <a class="btn btn-link" href="">Support</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Newsletter</h4>
-                    <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
-                    <div class="position-relative mx-auto" style="max-width: 400px;">
-                        <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
-                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
-                    </div>
+                <div class="col-lg-4 col-md-12">
+                    <h4 class="text-light mb-3">Hızlı Erişim</h4>
+                    <a class="btn btn-link" href="about.html">Hakkımızda</a>
+                    <a class="btn btn-link" href="misyon-vizyon.html">Misyon & Vizyon</a>
+                    <a class="btn btn-link" href="duyurular.html">Tüm Duyurular</a>
+                    <a class="btn btn-link" href="charts.html">Sayılarla Biz</a>
+                    <a class="btn btn-link text-primary" href="admin/login.html">Yönetici Paneli Girişi</a>
                 </div>
             </div>
         </div>
         <div class="container">
             <div class="copyright">
                 <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a class="border-bottom" href="#">Your Site Name</a>, All Right Reserved.
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        &copy; <a class="border-bottom" href="index.html">Logistica</a>, Tüm Hakları Saklıdır. | Tasarım & Geliştirme: <strong>Mustafa Altay</strong>
                     </div>
                     <div class="col-md-6 text-center text-md-end">
-                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-                        Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
+                        Şablon: <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Footer End -->
+    <!-- Ortak Footer End -->
 
 
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-0 back-to-top"><i class="bi bi-arrow-up"></i></a>
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('teklifForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            document.getElementById('teklifSonuc').classList.remove('d-none');
+            this.reset();
+        });
+    </script>
 </body>
 
 </html>

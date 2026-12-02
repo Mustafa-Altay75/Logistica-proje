@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Logistica - Tüm Duyurular</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap & Template Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Ortak Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow border-top border-5 border-primary sticky-top p-0">
+        <a href="index.html" class="navbar-brand bg-primary d-flex align-items-center px-4">
+            <h2 class="mb-2 text-white">Logistica</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="index.html" class="nav-item nav-link">Ana Sayfa</a>
+                <a href="about.html" class="nav-item nav-link">Hakkımızda</a>
+                <a href="misyon-vizyon.html" class="nav-item nav-link">Misyon-Vizyon</a>
+                <div class="nav-item dropdown">
+                    <a href="service.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Hizmetlerimiz</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="urun-detay.html?id=1" class="dropdown-item">Karayolu & Soğuk Zincir</a>
+                        <a href="urun-detay.html?id=2" class="dropdown-item">IoT Akıllı Depo Yönetimi</a>
+                        <a href="urun-detay.html?id=3" class="dropdown-item">Denizyolu & Konteyner</a>
+                        <hr class="dropdown-divider">
+                        <a href="service.html" class="dropdown-item fw-bold">Tüm Hizmetlerimiz</a>
+                    </div>
+                </div>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Birimlerimiz</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="team.html" class="dropdown-item">Filo Operasyon Merkezi</a>
+                        <a href="feature.html" class="dropdown-item">Uluslararası Gümrükleme</a>
+                        <a href="quote.html" class="dropdown-item">IoT Depo Otomasyonu</a>
+                    </div>
+                </div>
+                <a href="charts.html" class="nav-item nav-link">Sayılarla Biz</a>
+                <a href="contact.html" class="nav-item nav-link">İletişim</a>
+            </div>
+            <a href="admin/index.html" class="btn btn-primary py-2 px-3 me-lg-3 d-none d-lg-block">
+                <i class="fa fa-user-shield me-1"></i>Yönetici
+            </a>
+        </div>
+    </nav>
+    <!-- Ortak Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-5" style="margin-bottom: 4rem;">
+        <div class="container py-5">
+            <h1 class="display-3 text-white mb-3">Tüm Duyurular</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a class="text-white" href="index.html">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item text-white active" aria-current="page">Tüm Duyurular</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Duyuru Arşivi Start -->
+    <div class="container-xxl py-4">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 pb-3 border-bottom">
+                <div>
+                    <h6 class="text-secondary text-uppercase mb-1">Duyuru & Kampanya Arşivi</h6>
+                    <h2 class="mb-0">En Yeniden En Eskiye Kurumsal Duyurular</h2>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-primary py-2 px-3" id="toplamDuyuruSayisi">0 Duyuru</span>
+                    <a href="admin/duyuru-ekle.html" class="btn btn-sm btn-outline-primary">
+                        <i class="fa fa-plus me-1"></i>Yeni Duyuru Ekle
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarihe Göre Sıralı Liste -->
+            <div class="row g-4" id="tumDuyurularListesi"></div>
+        </div>
+    </div>
+    <!-- Duyuru Arşivi End -->
+
+    <!-- Ortak Duyuru Detay Modalı -->
+    <div class="modal fade" id="arsivDuyuruModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title text-white" id="mBaslik">Duyuru Detayı</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-2">
+                        <strong>Tarih:</strong> <span id="mTarih"></span> |
+                        <strong>Birim:</strong> <span id="mBirim"></span>
+                    </p>
+                    <p id="mDetay" class="mt-3"></p>
+                    <div class="alert alert-light border mt-3 mb-0">
+                        <i class="fa fa-file-pdf text-danger me-2"></i><strong>Ekli Belge:</strong>
+                        <span id="mBelge"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary text-white" data-bs-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ortak Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-3">Logistica Hakkında</h4>
+                    <p class="small text-light-50 mb-3">IoT tabanlı akıllı depo sistemleri, soğuk zincir filosu ve uluslararası taşımacılık ağıyla uçtan uca tedarik zinciri çözümleri sunan kurumsal lojistik platformu.</p>
+                    <div class="d-flex pt-1">
+                        <a class="btn btn-outline-light btn-social" href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-3">İletişim & Açık Adres</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>GOSB Lojistik Üssü, İhsan Dede Cad. No: 41, 41400 Gebze / Kocaeli</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+90 (262) 555 01 41</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>operasyon@logistica.com.tr</p>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <h4 class="text-light mb-3">Hızlı Erişim</h4>
+                    <a class="btn btn-link" href="about.html">Hakkımızda</a>
+                    <a class="btn btn-link" href="misyon-vizyon.html">Misyon & Vizyon</a>
+                    <a class="btn btn-link" href="duyurular.html">Tüm Duyurular</a>
+                    <a class="btn btn-link" href="charts.html">Sayılarla Biz</a>
+                    <a class="btn btn-link text-primary" href="admin/login.html">Yönetici Paneli Girişi</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        &copy; <a class="border-bottom" href="index.html">Logistica</a>, Tüm Hakları Saklıdır. | Tasarım & Geliştirme: <strong>Mustafa Altay</strong>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Şablon: <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Ortak Footer End -->
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sabitDuyurular = [
+            {
+                tarih: "2026-11-15",
+                baslik: "IoT Akıllı Depo Sistemimiz Devreye Alındı",
+                birim: "IoT Depo Otomasyonu",
+                ozet: "Gebze lojistik merkezimizde sensör destekli otonom raf takibi aktif edildi.",
+                detay: "Gebze ana aktarma merkezimizde kurulan ağırlık, sıcaklık ve RFID sensör ağları sayesinde palet giriş-çıkışları sıfır hata ile anlık olarak izlenmektedir.",
+                belge: "IoT_Depo_Sartname_2026.pdf",
+                yeniMi: false
+            },
+            {
+                tarih: "2026-11-10",
+                baslik: "Avrupa Hattında Kış Sezonu Ekspres Seferleri",
+                birim: "Filo Operasyon Merkezi",
+                ozet: "Almanya ve Hollanda güzergahlarında haftalık karşılıklı sefer sayımız artırıldı.",
+                detay: "Kış dönemi artan ihracat taleplerini karşılamak amacıyla İstanbul - Münih ve İstanbul - Rotterdam hatlarında çift şoförlü ekspres tır seferlerimiz haftada 14 çıkışa yükseltilmiştir.",
+                belge: "Avrupa_Kis_Sefer_Takvimi.pdf",
+                yeniMi: false
+            },
+            {
+                tarih: "2026-11-04",
+                baslik: "Dijital Konşimento ve E-Gümrük Güncellemesi",
+                birim: "Uluslararası Gümrükleme",
+                ozet: "Uluslararası sevkiyatlarda evrak onay süreçleri tamamen dijital ortama taşındı.",
+                detay: "Yeni e-CMR entegrasyonu ile sınır kapılarındaki bekleme süreleri ortalama %35 kısalmıştır. Tüm gümrük beyanname PDF dokümanları sevkiyat anında sisteme işlenmektedir.",
+                belge: "eCMR_Kullanim_Kilavuzu.docx",
+                yeniMi: false
+            },
+            {
+                tarih: "2026-10-28",
+                baslik: "Soğuk Zincir Filomuza 25 Yeni Telemetrik Araç Eklendi",
+                birim: "Filo Operasyon Merkezi",
+                ozet: "İlaç ve hassas gıda taşımacılığı için anlık ısı kontrollü yeni çekicilerimiz yola çıktı.",
+                detay: "-25°C ile +15°C aralığında hassas iklimlendirme sağlayan yeni frigorifik dorselerimiz, uydu bağlantılı sensörler aracılığıyla 7/24 merkezimizden denetlenmektedir.",
+                belge: "Soguk_Zincir_Filo_Katalogu.pdf",
+                yeniMi: false
+            },
+            {
+                tarih: "2026-10-19",
+                baslik: "ISO 14001 Yeşil Lojistik Sertifikasyonu Tamamlandı",
+                birim: "Kurumsal Kalite",
+                ozet: "Düşük emisyonlu rota optimizasyonu ile karbon ayak izimizi %22 oranında düşürdük.",
+                detay: "Yapay zeka destekli rota planlama algoritmalarımız ve Euro 6 standartlı filomuzla gerçekleştirdiğimiz emisyon azaltım çalışmaları ISO 14001 denetiminden tam not almıştır.",
+                belge: "ISO_14001_Sertifika.pdf",
+                yeniMi: false
+            },
+            {
+                tarih: "2026-10-05",
+                baslik: "İzmit - Trieste Ro-Ro Kombine Taşımacılık Anlaşması",
+                birim: "Denizyolu & Konteyner",
+                ozet: "İtalya ve Güney Avrupa sevkiyatları için haftalık 3 yeni Ro-Ro hattı devreye alındı.",
+                detay: "Karayolu yoğunluğunu azaltan ve geçiş belgelerinden tasarruf sağlayan Ro-Ro entegrasyonu sayesinde İtalya teslimat sürelerimiz 48 saate indirildi.",
+                belge: "RoRo_Hat_Tarifesi.pdf",
+                yeniMi: false
+            },
+            {
+                tarih: "2026-09-21",
+                baslik: "E-Ticaret İş Ortakları İçin %15 Depolama Kampanyası",
+                birim: "IoT Depo Otomasyonu",
+                ozet: "Yıllık 500 palet üzeri sözleşmelerde ilk 3 ay akıllı raf yönetiminde indirim fırsatı.",
+                detay: "Büyüyen e-ticaret markalarına özel hazırlanan kampanya kapsamında barkodlama, sipariş toplama (fulfillment) ve API stok entegrasyonu ücretsiz sunulmaktadır.",
+                belge: "Fulfillment_Kampanya_Kosullari.docx",
+                yeniMi: false
+            }
+        ];
+
+        const panelDuyurulari = (JSON.parse(localStorage.getItem("eklenenDuyurular")) || []).map(d => ({
+            tarih: d.tarih || "2026-12-01",
+            baslik: d.baslik,
+            birim: d.birim,
+            ozet: d.ozet,
+            detay: d.detay,
+            belge: d.belge || "Ek Belge Yok",
+            yeniMi: true
+        }));
+
+        // En yeniden en eskiye tarih sıralaması
+        const tumDuyurular = [...panelDuyurulari, ...sabitDuyurular].sort((a, b) => {
+            return new Date(b.tarih) - new Date(a.tarih);
+        });
+
+        function tarihiFormatla(isoTarih) {
+            const d = new Date(isoTarih);
+            if (isNaN(d.getTime())) return isoTarih;
+            return d.toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric" });
+        }
+
+        document.getElementById("toplamDuyuruSayisi").textContent = tumDuyurular.length + " Duyuru";
+
+        document.getElementById("tumDuyurularListesi").innerHTML = tumDuyurular.map((d, i) => `
+            <div class="col-md-6 col-lg-4">
+                <div class="bg-light p-4 h-100 d-flex flex-column border-start border-4 ${d.yeniMi ? 'border-danger' : 'border-primary'} shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <small class="text-primary fw-bold"><i class="fa fa-calendar-alt me-2"></i>${tarihiFormatla(d.tarih)}</small>
+                        ${d.yeniMi ? '<span class="badge bg-danger">Panelden Eklendi</span>' : `<span class="badge bg-secondary">${d.birim}</span>`}
+                    </div>
+                    <h5 class="my-2">${d.baslik}</h5>
+                    <p class="text-muted flex-grow-1 mb-3">${d.ozet}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted text-truncate me-2"><i class="fa fa-paperclip me-1"></i>${d.belge}</small>
+                        <button type="button" class="btn btn-sm btn-primary flex-shrink-0" onclick="arsivModalAc(${i})">
+                            Detayı Oku
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join("");
+
+        function arsivModalAc(index) {
+            const d = tumDuyurular[index];
+            document.getElementById("mBaslik").textContent = d.baslik;
+            document.getElementById("mTarih").textContent = tarihiFormatla(d.tarih);
+            document.getElementById("mBirim").textContent = d.birim;
+            document.getElementById("mDetay").textContent = d.detay;
+            document.getElementById("mBelge").textContent = d.belge;
+
+            const modal = new bootstrap.Modal(document.getElementById("arsivDuyuruModal"));
+            modal.show();
+        }
+    </script>
+</body>
+
+</html>

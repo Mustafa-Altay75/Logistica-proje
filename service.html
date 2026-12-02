@@ -1,15 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 
 <head>
     <meta charset="utf-8">
-    <title>Logistica - Shipping Company Website Template</title>
+    <title>Logistica - Hizmetlerimiz</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
-
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
 
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,30 +15,15 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
+    <!-- Customized Bootstrap & Template Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
 </head>
 
 <body>
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
-        </div>
-    </div>
-    <!-- Spinner End -->
-
-
-    <!-- Navbar Start -->
+       <!-- Ortak Navbar Start -->
     <nav class="navbar navbar-expand-lg bg-white navbar-light shadow border-top border-5 border-primary sticky-top p-0">
-        <a href="index.html" class="navbar-brand bg-primary d-flex align-items-center px-4 px-lg-5">
+        <a href="index.html" class="navbar-brand bg-primary d-flex align-items-center px-4">
             <h2 class="mb-2 text-white">Logistica</h2>
         </a>
         <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -51,250 +31,265 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="navbar-nav ms-auto p-4 p-lg-0">
-                <a href="index.html" class="nav-item nav-link">Home</a>
-                <a href="about.html" class="nav-item nav-link">About</a>
-                <a href="service.html" class="nav-item nav-link active">Services</a>
+                <a href="index.html" class="nav-item nav-link">Ana Sayfa</a>
+                <a href="about.html" class="nav-item nav-link">Hakkımızda</a>
+                <a href="misyon-vizyon.html" class="nav-item nav-link">Misyon-Vizyon</a>
                 <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                    <a href="service.html" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Hizmetlerimiz</a>
                     <div class="dropdown-menu fade-up m-0">
-                        <a href="price.html" class="dropdown-item">Pricing Plan</a>
-                        <a href="feature.html" class="dropdown-item">Features</a>
-                        <a href="quote.html" class="dropdown-item">Free Quote</a>
-                        <a href="team.html" class="dropdown-item">Our Team</a>
-                        <a href="testimonial.html" class="dropdown-item">Testimonial</a>
-                        <a href="404.html" class="dropdown-item">404 Page</a>
+                        <a href="urun-detay.html?id=1" class="dropdown-item">Karayolu & Soğuk Zincir</a>
+                        <a href="urun-detay.html?id=2" class="dropdown-item">IoT Akıllı Depo Yönetimi</a>
+                        <a href="urun-detay.html?id=3" class="dropdown-item">Denizyolu & Konteyner</a>
+                        <hr class="dropdown-divider">
+                        <a href="service.html" class="dropdown-item fw-bold">Tüm Hizmetlerimiz</a>
                     </div>
                 </div>
-                <a href="contact.html" class="nav-item nav-link">Contact</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Birimlerimiz</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="team.html" class="dropdown-item">Filo Operasyon Merkezi</a>
+                        <a href="feature.html" class="dropdown-item">Uluslararası Gümrükleme</a>
+                        <a href="quote.html" class="dropdown-item">IoT Depo Otomasyonu</a>
+                    </div>
+                </div>
+                <a href="charts.html" class="nav-item nav-link">Sayılarla Biz</a>
+                <a href="contact.html" class="nav-item nav-link">İletişim</a>
             </div>
-            <h4 class="m-0 pe-lg-5 d-none d-lg-block"><i class="fa fa-headphones text-primary me-3"></i>+012 345 6789</h4>
+            <a href="admin/index.html" class="btn btn-primary py-2 px-3 me-lg-3 d-none d-lg-block">
+                <i class="fa fa-user-shield me-1"></i>Yönetici
+            </a>
         </div>
     </nav>
-    <!-- Navbar End -->
-
+    <!-- Ortak Navbar End -->
 
     <!-- Page Header Start -->
-    <div class="container-fluid page-header py-5" style="margin-bottom: 6rem;">
+    <div class="container-fluid page-header py-5" style="margin-bottom: 4rem;">
         <div class="container py-5">
-            <h1 class="display-3 text-white mb-3 animated slideInDown">Services</h1>
-            <nav aria-label="breadcrumb animated slideInDown">
+            <h1 class="display-3 text-white mb-3">Hizmetlerimiz</h1>
+            <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
-                    <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
-                    <li class="breadcrumb-item text-white active" aria-current="page">Services</li>
+                    <li class="breadcrumb-item"><a class="text-white" href="index.html">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item text-white active" aria-current="page">Hizmetlerimiz</li>
                 </ol>
             </nav>
         </div>
     </div>
     <!-- Page Header End -->
 
-
-    <!-- Service Start -->
+    <!-- Hizmetler Start -->
     <div class="container-xxl py-5">
-        <div class="container py-5">
-            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
-                <h6 class="text-secondary text-uppercase">Our Services</h6>
-                <h1 class="mb-5">Explore Our Services</h1>
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <h6 class="text-secondary text-uppercase">Çözümlerimiz & Sistemlerimiz</h6>
+                <h1>Lojistik ve Akıllı Depo Hizmetlerimiz</h1>
             </div>
+
+            <!-- Admin Panelinden Dinamik Eklenenler (Varsa en üstte görünür) -->
+            <div id="dinamikBolum" class="mb-5 d-none">
+                <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+                    <h4 class="text-primary mb-0">
+                        <i class="fa fa-bolt me-2"></i>Yeni Eklenen Hizmetler & Ürünler
+                    </h4>
+                    <a href="admin/urun-ekle.html" class="btn btn-sm btn-outline-primary">
+                        <i class="fa fa-plus me-1"></i>Panelden Ekle
+                    </a>
+                </div>
+                <div class="row g-4" id="dinamikHizmetler"></div>
+            </div>
+
+            <!-- Standart Kurumsal Hizmet Kartları -->
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="service-item p-4">
+                <!-- Hizmet 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-item p-4 h-100 d-flex flex-column">
                         <div class="overflow-hidden mb-4">
-                            <img class="img-fluid" src="img/service-1.jpg" alt="">
+                            <img class="img-fluid w-100" src="img/service-1.jpg" alt="Havayolu Kargo" style="height: 220px; object-fit: cover;">
                         </div>
-                        <h4 class="mb-3">Air Freight</h4>
-                        <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                        <a class="btn-slide mt-2" href=""><i class="fa fa-arrow-right"></i><span>Read More</span></a>
+                        <h4 class="mb-3">Ekspres Havayolu Kargo</h4>
+                        <p class="flex-grow-1">Acil ve yüksek değerli ticari yükleriniz için 32 ülkeye 24-48 saat teslimat garantili hava kargo operasyonu.</p>
+                        <a class="btn-slide mt-2" href="quote.html"><i class="fa fa-arrow-right"></i><span>Teklif Al</span></a>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="service-item p-4">
+
+                <!-- Hizmet 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-item p-4 h-100 d-flex flex-column">
                         <div class="overflow-hidden mb-4">
-                            <img class="img-fluid" src="img/service-2.jpg" alt="">
+                            <img class="img-fluid w-100" src="img/service-2.jpg" alt="Denizyolu Taşımacılığı" style="height: 220px; object-fit: cover;">
                         </div>
-                        <h4 class="mb-3">Ocean Freight</h4>
-                        <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                        <a class="btn-slide mt-2" href=""><i class="fa fa-arrow-right"></i><span>Read More</span></a>
+                        <h4 class="mb-3">Denizyolu & Konteyner</h4>
+                        <p class="flex-grow-1">FCL ve LCL konteyner çözümleriyle kıtalararası ekonomik taşımacılık ve liman içi gümrük koordinasyonu.</p>
+                        <a class="btn-slide mt-2" href="quote.html"><i class="fa fa-arrow-right"></i><span>Teklif Al</span></a>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.7s">
-                    <div class="service-item p-4">
+
+                <!-- Hizmet 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-item p-4 h-100 d-flex flex-column">
                         <div class="overflow-hidden mb-4">
-                            <img class="img-fluid" src="img/service-3.jpg" alt="">
+                            <img class="img-fluid w-100" src="img/service-3.jpg" alt="Karayolu Taşımacılığı" style="height: 220px; object-fit: cover;">
                         </div>
-                        <h4 class="mb-3">Road Freight</h4>
-                        <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                        <a class="btn-slide mt-2" href=""><i class="fa fa-arrow-right"></i><span>Read More</span></a>
+                        <h4 class="mb-3">Karayolu & Soğuk Zincir</h4>
+                        <p class="flex-grow-1">GPS ve ısı sensörlü Euro 6 çekici filomuzla Avrupa ve yurt içi hatlarda kesintisiz kapıdan kapıya sevkiyat.</p>
+                        <a class="btn-slide mt-2" href="quote.html"><i class="fa fa-arrow-right"></i><span>Teklif Al</span></a>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="service-item p-4">
+
+                <!-- Hizmet 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-item p-4 h-100 d-flex flex-column">
                         <div class="overflow-hidden mb-4">
-                            <img class="img-fluid" src="img/service-4.jpg" alt="">
+                            <img class="img-fluid w-100" src="img/service-4.jpg" alt="Demiryolu Lojistiği" style="height: 220px; object-fit: cover;">
                         </div>
-                        <h4 class="mb-3">Train Freight</h4>
-                        <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                        <a class="btn-slide mt-2" href=""><i class="fa fa-arrow-right"></i><span>Read More</span></a>
+                        <h4 class="mb-3">İntermodal & Demiryolu</h4>
+                        <p class="flex-grow-1">Düşük karbon emisyonlu, sabit tarifeli demiryolu ve karayolu entegre ağır yük taşımacılığı çözümleri.</p>
+                        <a class="btn-slide mt-2" href="quote.html"><i class="fa fa-arrow-right"></i><span>Teklif Al</span></a>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="service-item p-4">
+
+                <!-- Hizmet 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-item p-4 h-100 d-flex flex-column">
                         <div class="overflow-hidden mb-4">
-                            <img class="img-fluid" src="img/service-5.jpg" alt="">
+                            <img class="img-fluid w-100" src="img/service-5.jpg" alt="Gümrükleme" style="height: 220px; object-fit: cover;">
                         </div>
-                        <h4 class="mb-3">Customs Clearance</h4>
-                        <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                        <a class="btn-slide mt-2" href=""><i class="fa fa-arrow-right"></i><span>Read More</span></a>
+                        <h4 class="mb-3">E-Gümrük & Mevzuat</h4>
+                        <p class="flex-grow-1">Dijital konşimento, ithalat-ihracat beyanname hazırlığı ve hızlı sınır geçiş danışmanlığı.</p>
+                        <a class="btn-slide mt-2" href="quote.html"><i class="fa fa-arrow-right"></i><span>Teklif Al</span></a>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.7s">
-                    <div class="service-item p-4">
+
+                <!-- Hizmet 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-item p-4 h-100 d-flex flex-column">
                         <div class="overflow-hidden mb-4">
-                            <img class="img-fluid" src="img/service-6.jpg" alt="">
+                            <img class="img-fluid w-100" src="img/service-6.jpg" alt="Akıllı Depo Yönetimi" style="height: 220px; object-fit: cover;">
                         </div>
-                        <h4 class="mb-3">Warehouse Solutions</h4>
-                        <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                        <a class="btn-slide mt-2" href=""><i class="fa fa-arrow-right"></i><span>Read More</span></a>
+                        <h4 class="mb-3">IoT Akıllı Depo Yönetimi</h4>
+                        <p class="flex-grow-1">RFID envanter takibi, ağırlık sensörlü raflar ve otonom palet taşıma robotlarıyla %99.8 stok doğruluğu.</p>
+                        <a class="btn-slide mt-2" href="quote.html"><i class="fa fa-arrow-right"></i><span>Teklif Al</span></a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Service End -->
+    <!-- Hizmetler End -->
 
-
-    <!-- Testimonial Start -->
-    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="text-center">
-                <h6 class="text-secondary text-uppercase">Testimonial</h6>
-                <h1 class="mb-0">Our Clients Say!</h1>
-            </div>
-            <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
-                <div class="testimonial-item p-4 my-5">
-                    <i class="fa fa-quote-right fa-3x text-light position-absolute top-0 end-0 mt-n3 me-4"></i>
-                    <div class="d-flex align-items-end mb-4">
-                        <img class="img-fluid flex-shrink-0" src="img/testimonial-1.jpg" style="width: 80px; height: 80px;">
-                        <div class="ms-4">
-                            <h5 class="mb-1">Client Name</h5>
-                            <p class="m-0">Profession</p>
-                        </div>
-                    </div>
-                    <p class="mb-0">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat ipsum et lorem et sit.</p>
+    <!-- Dinamik Hizmet Detay Modalı -->
+    <div class="modal fade" id="hizmetDetayModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title text-white" id="modalHizmetBaslik">Hizmet Detayı</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="testimonial-item p-4 my-5">
-                    <i class="fa fa-quote-right fa-3x text-light position-absolute top-0 end-0 mt-n3 me-4"></i>
-                    <div class="d-flex align-items-end mb-4">
-                        <img class="img-fluid flex-shrink-0" src="img/testimonial-2.jpg" style="width: 80px; height: 80px;">
-                        <div class="ms-4">
-                            <h5 class="mb-1">Client Name</h5>
-                            <p class="m-0">Profession</p>
-                        </div>
+                <div class="modal-body">
+                    <img id="modalHizmetGorsel" src="" alt="" class="img-fluid rounded mb-3 w-100" style="max-height: 220px; object-fit: cover;">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="badge bg-primary" id="modalHizmetKategori"></span>
+                        <strong class="text-secondary" id="modalHizmetFiyat"></strong>
                     </div>
-                    <p class="mb-0">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat ipsum et lorem et sit.</p>
+                    <p id="modalHizmetAciklama" class="mt-3"></p>
+                    <div class="alert alert-light border mt-3 mb-0">
+                        <i class="fa fa-file-pdf text-danger me-2"></i><strong>Ekli Doküman:</strong>
+                        <span id="modalHizmetBelge"></span>
+                    </div>
                 </div>
-                <div class="testimonial-item p-4 my-5">
-                    <i class="fa fa-quote-right fa-3x text-light position-absolute top-0 end-0 mt-n3 me-4"></i>
-                    <div class="d-flex align-items-end mb-4">
-                        <img class="img-fluid flex-shrink-0" src="img/testimonial-3.jpg" style="width: 80px; height: 80px;">
-                        <div class="ms-4">
-                            <h5 class="mb-1">Client Name</h5>
-                            <p class="m-0">Profession</p>
-                        </div>
-                    </div>
-                    <p class="mb-0">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat ipsum et lorem et sit.</p>
-                </div>
-                <div class="testimonial-item p-4 my-5">
-                    <i class="fa fa-quote-right fa-3x text-light position-absolute top-0 end-0 mt-n3 me-4"></i>
-                    <div class="d-flex align-items-end mb-4">
-                        <img class="img-fluid flex-shrink-0" src="img/testimonial-4.jpg" style="width: 80px; height: 80px;">
-                        <div class="ms-4">
-                            <h5 class="mb-1">Client Name</h5>
-                            <p class="m-0">Profession</p>
-                        </div>
-                    </div>
-                    <p class="mb-0">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat ipsum et lorem et sit.</p>
+                <div class="modal-footer">
+                    <a href="quote.html" class="btn btn-primary">Teklif Talep Et</a>
+                    <button type="button" class="btn btn-secondary text-white" data-bs-dismiss="modal">Kapat</button>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Testimonial End -->
 
-
-    <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-light footer pt-5 wow fadeIn" data-wow-delay="0.1s" style="margin-top: 6rem;">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Address</h4>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
-                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
-                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
-                    <div class="d-flex pt-2">
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+    <!-- Ortak Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-3">Logistica Hakkında</h4>
+                    <p class="small text-light-50 mb-3">IoT tabanlı akıllı depo sistemleri, soğuk zincir filosu ve uluslararası taşımacılık ağıyla uçtan uca tedarik zinciri çözümleri sunan kurumsal lojistik platformu.</p>
+                    <div class="d-flex pt-1">
+                        <a class="btn btn-outline-light btn-social" href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Services</h4>
-                    <a class="btn btn-link" href="">Air Freight</a>
-                    <a class="btn btn-link" href="">Sea Freight</a>
-                    <a class="btn btn-link" href="">Road Freight</a>
-                    <a class="btn btn-link" href="">Logistic Solutions</a>
-                    <a class="btn btn-link" href="">Industry solutions</a>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-3">İletişim & Açık Adres</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>GOSB Lojistik Üssü, İhsan Dede Cad. No: 41, 41400 Gebze / Kocaeli</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+90 (262) 555 01 41</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>operasyon@logistica.com.tr</p>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Quick Links</h4>
-                    <a class="btn btn-link" href="">About Us</a>
-                    <a class="btn btn-link" href="">Contact Us</a>
-                    <a class="btn btn-link" href="">Our Services</a>
-                    <a class="btn btn-link" href="">Terms & Condition</a>
-                    <a class="btn btn-link" href="">Support</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">Newsletter</h4>
-                    <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
-                    <div class="position-relative mx-auto" style="max-width: 400px;">
-                        <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
-                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
-                    </div>
+                <div class="col-lg-4 col-md-12">
+                    <h4 class="text-light mb-3">Hızlı Erişim</h4>
+                    <a class="btn btn-link" href="about.html">Hakkımızda</a>
+                    <a class="btn btn-link" href="misyon-vizyon.html">Misyon & Vizyon</a>
+                    <a class="btn btn-link" href="duyurular.html">Tüm Duyurular</a>
+                    <a class="btn btn-link" href="charts.html">Sayılarla Biz</a>
+                    <a class="btn btn-link text-primary" href="admin/login.html">Yönetici Paneli Girişi</a>
                 </div>
             </div>
         </div>
         <div class="container">
             <div class="copyright">
                 <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a class="border-bottom" href="#">Your Site Name</a>, All Right Reserved.
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        &copy; <a class="border-bottom" href="index.html">Logistica</a>, Tüm Hakları Saklıdır. | Tasarım & Geliştirme: <strong>Mustafa Altay</strong>
                     </div>
                     <div class="col-md-6 text-center text-md-end">
-                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-                        Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
+                        Şablon: <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Footer End -->
-
-
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-0 back-to-top"><i class="bi bi-arrow-up"></i></a>
+    <!-- Ortak Footer End -->
 
 
     <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script>
+        const kayitliHizmetler = JSON.parse(localStorage.getItem('eklenenHizmetler')) || [];
 
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+        if (kayitliHizmetler.length > 0) {
+            document.getElementById('dinamikBolum').classList.remove('d-none');
+            const container = document.getElementById('dinamikHizmetler');
+
+            container.innerHTML = kayitliHizmetler.map((item, index) => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-item p-4 h-100 d-flex flex-column border border-primary">
+                        <div class="overflow-hidden mb-3 position-relative">
+                            <img class="img-fluid w-100" src="${item.resim}" alt="${item.ad}" style="height: 220px; object-fit: cover;">
+                            <span class="badge bg-primary position-absolute top-0 start-0 m-2">${item.kategori}</span>
+                        </div>
+                        <h4 class="mb-2">${item.ad}</h4>
+                        <small class="text-secondary fw-bold mb-2">${item.fiyat}</small>
+                        <p class="flex-grow-1">${item.aciklama}</p>
+                        <small class="text-muted mb-3"><i class="fa fa-paperclip me-1"></i>${item.belge}</small>
+                        <button type="button" class="btn btn-primary btn-sm w-100" onclick="detayAc(${index})">
+                            Detayları İncele
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function detayAc(index) {
+            const item = kayitliHizmetler[index];
+            document.getElementById('modalHizmetBaslik').textContent = item.ad;
+            document.getElementById('modalHizmetGorsel').src = item.resim;
+            document.getElementById('modalHizmetKategori').textContent = item.kategori;
+            document.getElementById('modalHizmetFiyat').textContent = item.fiyat;
+            document.getElementById('modalHizmetAciklama').textContent = item.aciklama;
+            document.getElementById('modalHizmetBelge').textContent = item.belge;
+
+            const modal = new bootstrap.Modal(document.getElementById('hizmetDetayModal'));
+            modal.show();
+        }
+    </script>
 </body>
 
 </html>

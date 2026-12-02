@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Logistica Admin - Hizmet / Ürün Ekle</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Dashmin Bootstrap & Template Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">
+
+        <!-- Sol Menü (Sidebar) Start -->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-light navbar-light">
+                <a href="index.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary"><i class="fa fa-truck me-2"></i>LOGISTICA</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div class="position-relative">
+                        <img class="rounded-circle" src="img/user.jpg" alt="Yönetici" style="width: 40px; height: 40px;">
+                        <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                    </div>
+                    <div class="ms-3">
+                        <h6 class="mb-0">Operasyon Yöneticisi</h6>
+                        <span>Admin</span>
+                    </div>
+                </div>
+                <div class="navbar-nav w-100">
+                    <a href="../index.html" class="nav-item nav-link text-danger fw-bold">
+                        <i class="fa fa-globe me-2"></i>Siteye Geri Dön
+                    </a>
+                    <hr class="my-2 mx-3">
+                    <a href="index.html" class="nav-item nav-link">
+                        <i class="fa fa-tachometer-alt me-2"></i>Kontrol Paneli
+                    </a>
+                    <a href="urun-ekle.html" class="nav-item nav-link active">
+                        <i class="fa fa-plus-circle me-2"></i>Hizmet / Ürün Ekle
+                    </a>
+                    <a href="duyuru-ekle.html" class="nav-item nav-link">
+                        <i class="fa fa-bullhorn me-2"></i>Duyuru & Belge Ekle
+                    </a>
+                    <a href="../charts.html" class="nav-item nav-link">
+                        <i class="fa fa-chart-bar me-2"></i>Site Grafikleri
+                    </a>
+                    <a href="login.html" class="nav-item nav-link">
+                        <i class="fa fa-sign-out-alt me-2"></i>Çıkış Yap
+                    </a>
+                </div>
+            </nav>
+        </div>
+        <!-- Sol Menü End -->
+
+        <!-- Ana İçerik Start -->
+        <div class="content">
+            <!-- Üst Çubuk Start -->
+            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+                <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars"></i>
+                </a>
+                <span class="ms-3 fw-bold text-secondary d-none d-md-inline">Hizmet & Ürün Yönetimi</span>
+                <div class="navbar-nav align-items-center ms-auto">
+                    <a href="../service.html" class="btn btn-sm btn-outline-primary me-3">
+                        <i class="fa fa-external-link-alt me-1"></i>Hizmetler Sayfasına Git
+                    </a>
+                </div>
+            </nav>
+            <!-- Üst Çubuk End -->
+
+            <!-- Form Alanı Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="bg-light rounded p-4">
+                            <h5 class="mb-4"><i class="fa fa-box-open text-primary me-2"></i>Yeni Hizmet / Ürün Ekle</h5>
+                            <form id="hizmetForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="hizmetAdi" class="form-label fw-bold">Hizmet / Ürün Adı</label>
+                                        <input type="text" class="form-control" id="hizmetAdi" placeholder="Örn: IoT Akıllı Depo Raf Sistemi" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="hizmetKategori" class="form-label fw-bold">Kategori</label>
+                                        <select class="form-select" id="hizmetKategori" required>
+                                            <option value="Akıllı Depo Yönetimi">Akıllı Depo Yönetimi</option>
+                                            <option value="Karayolu Taşımacılığı">Karayolu Taşımacılığı</option>
+                                            <option value="Denizyolu & Konteyner">Denizyolu & Konteyner</option>
+                                            <option value="Soğuk Zincir Lojistiği">Soğuk Zincir Lojistiği</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="hizmetFiyat" class="form-label fw-bold">Ücretlendirme / Birim</label>
+                                        <input type="text" class="form-control" id="hizmetFiyat" placeholder="Örn: 1.250 $ / Ay veya Teklif Usulü" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="hizmetBelge" class="form-label fw-bold">Teknik Şartname / Katalog (PDF, Word)</label>
+                                        <input type="file" class="form-control" id="hizmetBelge" accept=".pdf,.doc,.docx">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="hizmetAciklama" class="form-label fw-bold">Kısa Açıklama</label>
+                                        <textarea class="form-control" id="hizmetAciklama" rows="3" placeholder="Hizmet veya ürünün öne çıkan teknik özelliklerini yazın..." required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="hizmetGorsel" class="form-label fw-bold">Kapak Görseli (JPG, PNG, WEBP)</label>
+                                        <input type="file" class="form-control" id="hizmetGorsel" accept="image/*" required>
+                                        <div class="form-text">Yüklenen görsel otomatik optimize edilip ön yüzdeki Hizmetler sayfasına aktarılır.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary w-100 py-2">
+                                            <i class="fa fa-save me-2"></i>Kaydet ve Ön Yüzde Yayınla
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div id="kayitMesaji" class="alert alert-success mt-3 d-none">
+                                Hizmet başarıyla kaydedildi! <a href="../service.html" class="alert-link">Hizmetler sayfasında görüntüle</a>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Taraf: Canlı Görsel Önizleme -->
+                    <div class="col-lg-4">
+                        <div class="bg-light rounded p-4 h-100 d-flex flex-column justify-content-center align-items-center text-center">
+                            <h6 class="mb-3 text-secondary">Görsel Önizleme</h6>
+                            <img id="gorselOnizleme" src="../img/service-1.jpg" alt="Önizleme" class="img-fluid rounded border shadow-sm mb-3" style="max-height: 220px; object-fit: cover;">
+                            <small id="secilenBelgeBilgi" class="text-muted">Henüz PDF/Word belgesi seçilmedi.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Form Alanı End -->
+
+            <!-- Eklenen Hizmetler Tablosu Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h6 class="mb-0">Canlı Eklenen Hizmetler / Ürünler</h6>
+                        <a href="../service.html" class="btn btn-sm btn-outline-success">Ön Yüzde Gör</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle table-bordered table-hover mb-0">
+                            <thead>
+                                <tr class="text-dark">
+                                    <th>Görsel</th>
+                                    <th>Hizmet / Ürün Adı</th>
+                                    <th>Kategori</th>
+                                    <th>Fiyat / Birim</th>
+                                    <th>Ekli Belge</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eklenenHizmetlerTablo"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Eklenen Hizmetler Tablosu End -->
+
+            <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="../index.html">Logistica</a>, Yönetim Paneli.
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                            Template By <a href="https://htmlcodex.com">HTML Codex</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Ana İçerik End -->
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sol menü aç/kapa
+        document.querySelector('.sidebar-toggler').addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector('.sidebar').classList.toggle('open');
+            document.querySelector('.content').classList.toggle('open');
+        });
+
+        const gorselInput = document.getElementById('hizmetGorsel');
+        const belgeInput = document.getElementById('hizmetBelge');
+        const onizlemeImg = document.getElementById('gorselOnizleme');
+        const belgeBilgi = document.getElementById('secilenBelgeBilgi');
+
+        // Görsel seçildiğinde anlık önizleme
+        gorselInput.addEventListener('change', function () {
+            const dosya = this.files[0];
+            if (dosya) {
+                const reader = new FileReader();
+                reader.onload = e => onizlemeImg.src = e.target.result;
+                reader.readAsDataURL(dosya);
+            }
+        });
+
+        // PDF/Word seçildiğinde dosya adını göster
+        belgeInput.addEventListener('change', function () {
+            const dosya = this.files[0];
+            belgeBilgi.textContent = dosya ? 'Seçilen Belge: ' + dosya.name : 'Henüz PDF/Word belgesi seçilmedi.';
+        });
+
+        // LocalStorage kotasının dolmaması için görseli küçült
+        function gorseliOptimizeEt(dosya, callback) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const maxGenislik = 600;
+                    const oran = Math.min(1, maxGenislik / img.width);
+                    canvas.width = img.width * oran;
+                    canvas.height = img.height * oran;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    callback(canvas.toDataURL('image/jpeg', 0.75));
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(dosya);
+        }
+
+        // Kayıtlı hizmetleri tabloda listele
+        function listeyiGuncelle() {
+            const tbody = document.getElementById('eklenenHizmetlerTablo');
+            const hizmetler = JSON.parse(localStorage.getItem('eklenenHizmetler')) || [];
+
+            if (hizmetler.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-3">Henüz panelden eklenmiş yeni hizmet bulunmuyor.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = hizmetler.map((item, index) => `
+                <tr>
+                    <td><img src="${item.resim}" alt="${item.ad}" style="width: 60px; height: 42px; object-fit: cover;" class="rounded"></td>
+                    <td class="fw-bold">${item.ad}</td>
+                    <td><span class="badge bg-primary">${item.kategori}</span></td>
+                    <td>${item.fiyat}</td>
+                    <td><small class="text-muted"><i class="fa fa-file-alt me-1"></i>${item.belge}</small></td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="hizmetSil(${index})">
+                            <i class="fa fa-trash"></i> Sil
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function hizmetSil(index) {
+            let hizmetler = JSON.parse(localStorage.getItem('eklenenHizmetler')) || [];
+            hizmetler.splice(index, 1);
+            localStorage.setItem('eklenenHizmetler', JSON.stringify(hizmetler));
+            listeyiGuncelle();
+        }
+
+        // Form gönderimi
+        document.getElementById('hizmetForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const gorselDosya = gorselInput.files[0];
+            const belgeDosya = belgeInput.files[0];
+
+            gorseliOptimizeEt(gorselDosya, function (optimizeGorsel) {
+                const yeniHizmet = {
+                    ad: document.getElementById('hizmetAdi').value.trim(),
+                    kategori: document.getElementById('hizmetKategori').value,
+                    fiyat: document.getElementById('hizmetFiyat').value.trim(),
+                    aciklama: document.getElementById('hizmetAciklama').value.trim(),
+                    belge: belgeDosya ? belgeDosya.name : 'Teknik Şartname Yok',
+                    resim: optimizeGorsel
+                };
+
+                let hizmetler = JSON.parse(localStorage.getItem('eklenenHizmetler')) || [];
+                hizmetler.unshift(yeniHizmet);
+                localStorage.setItem('eklenenHizmetler', JSON.stringify(hizmetler));
+
+                document.getElementById('kayitMesaji').classList.remove('d-none');
+                document.getElementById('hizmetForm').reset();
+                onizlemeImg.src = '../img/service-1.jpg';
+                belgeBilgi.textContent = 'Henüz PDF/Word belgesi seçilmedi.';
+                listeyiGuncelle();
+            });
+        });
+
+        // Sayfa açıldığında tabloyu yükle
+        listeyiGuncelle();
+    </script>
+</body>
+
+</html>

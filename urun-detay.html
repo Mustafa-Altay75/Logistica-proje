@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Logistica - Hizmet Detayı</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap & Template Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Ortak Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow border-top border-5 border-primary sticky-top p-0">
+        <a href="index.html" class="navbar-brand bg-primary d-flex align-items-center px-4">
+            <h2 class="mb-2 text-white">Logistica</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="index.html" class="nav-item nav-link">Ana Sayfa</a>
+                <a href="about.html" class="nav-item nav-link">Hakkımızda</a>
+                <a href="misyon-vizyon.html" class="nav-item nav-link">Misyon-Vizyon</a>
+                <div class="nav-item dropdown">
+                    <a href="service.html" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Hizmetlerimiz</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="urun-detay.html?id=1" class="dropdown-item">Karayolu & Soğuk Zincir</a>
+                        <a href="urun-detay.html?id=2" class="dropdown-item">IoT Akıllı Depo Yönetimi</a>
+                        <a href="urun-detay.html?id=3" class="dropdown-item">Denizyolu & Konteyner</a>
+                        <hr class="dropdown-divider">
+                        <a href="service.html" class="dropdown-item fw-bold">Tüm Hizmetlerimiz</a>
+                    </div>
+                </div>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Birimlerimiz</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="team.html" class="dropdown-item">Filo Operasyon Merkezi</a>
+                        <a href="feature.html" class="dropdown-item">Uluslararası Gümrükleme</a>
+                        <a href="quote.html" class="dropdown-item">IoT Depo Otomasyonu</a>
+                    </div>
+                </div>
+                <a href="charts.html" class="nav-item nav-link">Sayılarla Biz</a>
+                <a href="contact.html" class="nav-item nav-link">İletişim</a>
+            </div>
+            <a href="admin/index.html" class="btn btn-primary py-2 px-3 me-lg-3 d-none d-lg-block">
+                <i class="fa fa-user-shield me-1"></i>Yönetici
+            </a>
+        </div>
+    </nav>
+    <!-- Ortak Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-5" style="margin-bottom: 4rem;">
+        <div class="container py-5">
+            <h1 class="display-4 text-white mb-3" id="sayfaBaslik">Hizmet Detayı</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a class="text-white" href="index.html">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item"><a class="text-white" href="service.html">Hizmetlerimiz</a></li>
+                    <li class="breadcrumb-item text-white active" aria-current="page" id="breadcrumbBaslik">Detay</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Hizmet Detay İçeriği Start -->
+    <div class="container-xxl py-4">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Sol: Görsel Galerisi -->
+                <div class="col-lg-6">
+                    <div class="border rounded overflow-hidden shadow-sm mb-3">
+                        <img id="anaGorsel" src="img/service-3.jpg" alt="Hizmet Görseli" class="img-fluid w-100" style="height: 360px; object-fit: cover;">
+                    </div>
+                    <div class="row g-2" id="galeriKucukler"></div>
+                </div>
+
+                <!-- Sağ: Açıklama, Fiyat ve Özellikler -->
+                <div class="col-lg-6">
+                    <span class="badge bg-primary mb-2 px-3 py-2" id="hizmetKategori">Kategori</span>
+                    <h2 class="mb-3" id="hizmetBaslik">Hizmet Başlığı</h2>
+                    <p class="text-muted fs-6 mb-4" id="hizmetAciklama"></p>
+
+                    <!-- Ücretlendirme Kutusu -->
+                    <div class="bg-light p-4 rounded border-start border-4 border-primary mb-4">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <small class="text-uppercase text-muted fw-bold d-block">Başlangıç Ücreti / Tarife</small>
+                                <h3 class="text-primary mb-0" id="hizmetUcret"></h3>
+                            </div>
+                            <span class="badge bg-secondary text-white py-2 px-3" id="hizmetSure"></span>
+                        </div>
+                    </div>
+
+                    <!-- Teknik Özellikler -->
+                    <h5 class="mb-3"><i class="fa fa-list-check text-primary me-2"></i>Öne Çıkan Teknik Özellikler</h5>
+                    <ul class="list-group list-group-flush mb-4" id="hizmetOzellikler"></ul>
+
+                    <!-- Aksiyon Butonları -->
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="quote.html" class="btn btn-primary py-3 px-4">
+                            <i class="fa fa-file-invoice me-2"></i>Bu Hizmet İçin Teklif Al
+                        </a>
+                        <a href="service.html" class="btn btn-outline-secondary py-3 px-4">
+                            <i class="fa fa-arrow-left me-2"></i>Tüm Hizmetlere Dön
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diğer Öne Çıkan Slider Hizmetlerine Hızlı Geçiş -->
+            <div class="mt-5 pt-4 border-top">
+                <h5 class="mb-3">Diğer Öne Çıkan Çözümlerimiz</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="urun-detay.html?id=1" class="btn btn-outline-primary btn-sm">1. Karayolu & Soğuk Zincir</a>
+                    <a href="urun-detay.html?id=2" class="btn btn-outline-primary btn-sm">2. IoT Akıllı Depo Yönetimi</a>
+                    <a href="urun-detay.html?id=3" class="btn btn-outline-primary btn-sm">3. Denizyolu & Konteyner</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hizmet Detay İçeriği End -->
+
+    <!-- Ortak Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-3">Logistica Hakkında</h4>
+                    <p class="small text-light-50 mb-3">IoT tabanlı akıllı depo sistemleri, soğuk zincir filosu ve uluslararası taşımacılık ağıyla uçtan uca tedarik zinciri çözümleri sunan kurumsal lojistik platformu.</p>
+                    <div class="d-flex pt-1">
+                        <a class="btn btn-outline-light btn-social" href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-light mb-3">İletişim & Açık Adres</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>GOSB Lojistik Üssü, İhsan Dede Cad. No: 41, 41400 Gebze / Kocaeli</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+90 (262) 555 01 41</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>operasyon@logistica.com.tr</p>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <h4 class="text-light mb-3">Hızlı Erişim</h4>
+                    <a class="btn btn-link" href="about.html">Hakkımızda</a>
+                    <a class="btn btn-link" href="misyon-vizyon.html">Misyon & Vizyon</a>
+                    <a class="btn btn-link" href="duyurular.html">Tüm Duyurular</a>
+                    <a class="btn btn-link" href="charts.html">Sayılarla Biz</a>
+                    <a class="btn btn-link text-primary" href="admin/login.html">Yönetici Paneli Girişi</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        &copy; <a class="border-bottom" href="index.html">Logistica</a>, Tüm Hakları Saklıdır. | Tasarım & Geliştirme: <strong>Mustafa Altay</strong>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Şablon: <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Ortak Footer End -->
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const hizmetVerileri = {
+            "1": {
+                kategori: "Karayolu & Soğuk Zincir",
+                baslik: "Uluslararası Karayolu ve Soğuk Zincir Taşımacılığı",
+                aciklama: "Euro 6 standartlı 142 araçlık çekici filomuz ve -25°C ile +15°C arası anlık ısı kontrollü frigorifik dorselerimizle Avrupa ve yurt içi hatlarda kapıdan kapıya güvenli teslimat sunuyoruz.",
+                ucret: "1.450 € / Komple Tır (Avrupa Hattı)",
+                sure: "48 - 72 Saat Ekspres Teslimat",
+                gorseller: ["img/carousel-1.jpg", "img/service-3.jpg", "img/about.jpg"],
+                ozellikler: [
+                    "7/24 uydu bağlantılı GPS ve canlı sıcaklık telemetrisi",
+                    "Çift şoförlü ekspres Almanya, Hollanda ve İtalya seferleri",
+                    "Tam kapsamlı CMR yük sigortası ve dijital e-CMR evrak akışı",
+                    "Parsiyel (LTL) ve komple (FTL) esnek yükleme seçenekleri"
+                ]
+            },
+            "2": {
+                kategori: "Akıllı Depo & Otomasyon",
+                baslik: "IoT Tabanlı Akıllı Depo ve Stok Yönetim Sistemi",
+                aciklama: "Gebze ana aktarma merkezimizde yer alan RFID okuyucular, ağırlık sensörlü akıllı raflar ve AGV otonom palet taşıma robotlarıyla %99.8 stok doğruluğu sağlayan uçtan uca depolama hizmeti.",
+                ucret: "420 $ / 100 Palet (Aylık)",
+                sure: "Anlık RFID & Canlı Panel Erişimi",
+                gorseller: ["img/carousel-2.jpg", "img/service-6.jpg", "img/feature.jpg"],
+                ozellikler: [
+                    "RFID ve barkod tabanlı sıfır hatalı giriş-çıkış takibi",
+                    "Nem, sıcaklık ve raf doluluk sensörleriyle proaktif uyarı",
+                    "ERP / e-ticaret sistemleriyle anlık stok senkronizasyonu",
+                    "Gümrüklü antrepo ve katma değerli paketleme (etiketleme/barkodlama)"
+                ]
+            },
+            "3": {
+                kategori: "Denizyolu & İntermodal",
+                baslik: "Küresel Denizyolu ve Konteyner Lojistiği",
+                aciklama: "Başlıca Avrupa, Asya ve Orta Doğu limanlarına düzenli FCL (tam konteyner) ve LCL (parsiyel konteyner) çıkışlarıyla yüksek hacimli yüklerinizde maliyet avantajlı kıtalararası taşımacılık.",
+                ucret: "2.150 $ / 40' HC Konteyner",
+                sure: "32 Ülke Liman Ağı",
+                gorseller: ["img/service-2.jpg", "img/service-5.jpg", "img/carousel-1.jpg"],
+                ozellikler: [
+                    "20' DC, 40' HC ve soğutmalı Reefer konteyner seçenekleri",
+                    "Liman içi gümrükleme, elleçleme ve iç nakliye koordinasyonu",
+                    "Konşimento (Bill of Lading) ve ATR / EUR.1 evrak takibi",
+                    "Demiryolu entegreli düşük karbon emisyonlu intermodal çözümler"
+                ]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const seciliId = params.get("id") || "1";
+        const veri = hizmetVerileri[seciliId] || hizmetVerileri["1"];
+
+        document.title = "Logistica - " + veri.baslik;
+        document.getElementById("sayfaBaslik").textContent = veri.kategori;
+        document.getElementById("breadcrumbBaslik").textContent = veri.kategori;
+        document.getElementById("hizmetKategori").textContent = veri.kategori;
+        document.getElementById("hizmetBaslik").textContent = veri.baslik;
+        document.getElementById("hizmetAciklama").textContent = veri.aciklama;
+        document.getElementById("hizmetUcret").textContent = veri.ucret;
+        document.getElementById("hizmetSure").textContent = veri.sure;
+
+        const anaGorsel = document.getElementById("anaGorsel");
+        anaGorsel.src = veri.gorseller[0];
+
+        document.getElementById("galeriKucukler").innerHTML = veri.gorseller.map(src => `
+            <div class="col-4">
+                <img src="${src}" alt="Galeri" class="img-fluid rounded border shadow-sm w-100"
+                     style="height: 95px; object-fit: cover; cursor: pointer;"
+                     onclick="document.getElementById('anaGorsel').src='${src}'">
+            </div>
+        `).join("");
+
+        document.getElementById("hizmetOzellikler").innerHTML = veri.ozellikler.map(oz => `
+            <li class="list-group-item px-0"><i class="fa fa-check-circle text-primary me-2"></i>${oz}</li>
+        `).join("");
+    </script>
+</body>
+
+</html>
