@@ -1,4 +1,5 @@
 /********** Template CSS **********/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 :root {
     --primary: #FF3E41;
     --secondary: #51CFED;
@@ -483,4 +484,91 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+/* =========================================================
+   LOGISTICA ÖZEL KURUMSAL RENK PALETİ & FONT ÖZELLEŞTİRMESİ
+   ========================================================= */
+:root {
+    --primary: #090998;        /* Ana kurumsal renk */
+    --primary-dark: #38a2cc;   /* Buton hover rengi */
+    --secondary: #191148;      /* İkincil vurgu rengi */
+    --secondary-dark: #38a2cc; /* İkincil hover rengi */
+    --light: #F8FAFC;
+    --dark: #0F172A;
+}
+
+body, h1, h2, h3, h4, h5, h6, .navbar-nav .nav-link, .btn {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Ana Renk (Primary) Eşitlemesi */
+.bg-primary { background-color: var(--primary) !important; }
+.text-primary { color: var(--primary) !important; }
+.border-primary { border-color: var(--primary) !important; }
+
+.btn-primary {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+.btn-outline-primary:hover {
+    background-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+/* İkincil Renk (Secondary) Eşitlemesi */
+.bg-secondary { background-color: var(--secondary) !important; }
+.text-secondary { color: var(--secondary) !important; }
+.border-secondary { border-color: var(--secondary) !important; }
+
+.btn-secondary {
+    background-color: var(--secondary) !important;
+    border-color: var(--secondary) !important;
+    color: #ffffff !important;
+}
+.btn-secondary:hover, .btn-secondary:focus {
+    background-color: var(--secondary-dark) !important;
+    border-color: var(--secondary-dark) !important;
+}
+
+.btn-outline-secondary {
+    color: var(--secondary) !important;
+    border-color: var(--secondary) !important;
+}
+.btn-outline-secondary:hover {
+    background-color: var(--secondary) !important;
+    color: #ffffff !important;
+}
+
+/* Menü, Slider ve Kart Etkileşimleri */
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+    color: var(--primary) !important;
+}
+.dropdown-item.active, .dropdown-item:active {
+    background-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+.service-item a.btn-slide i,
+.service-item a.btn-slide span,
+.team-item .btn-slide i,
+.team-item .btn-slide span {
+    background: var(--primary) !important;
+}
+.header-carousel .owl-nav .owl-prev:hover,
+.header-carousel .owl-nav .owl-next:hover {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+.bg-dark, .footer {
+    background-color: var(--dark) !important;
 }
