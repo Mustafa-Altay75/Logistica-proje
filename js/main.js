@@ -75,9 +75,11 @@
     });
 
 
-    // Header carousel
+   // Header carousel
     $(".header-carousel").owlCarousel({
-        autoplay: false,
+        autoplay: true,
+        autoplayTimeout: 4000,
+        autoplayHoverPause: false,
         smartSpeed: 1500,
         items: 1,
         dots: false,
@@ -88,7 +90,6 @@
             '<i class="bi bi-chevron-right"></i>'
         ]
     });
-
 
     // Testimonials carousel
     $(".testimonial-carousel").owlCarousel({
