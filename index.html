@@ -280,7 +280,137 @@
         </div>
     </div>
     <!-- Öne Çıkan Hizmetler Özeti End -->
+<!-- Anlık Navlun Hesaplayıcı Başlangıç -->
+<div class="container-xxl py-5" id="navlun-hesaplayici">
+    <div class="container py-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <h6 class="text-secondary text-uppercase mb-3">Akıllı Fiyatlandırma</h6>
+                <h1 class="mb-4">Anlık Navlun &amp; Süre Hesaplayıcı</h1>
+                <p class="mb-4">
+                    Taşıma modunu, yük ağırlığını ve güzergah mesafesini girerek tahmini lojistik maliyetinizi ve ortalama teslimat süresini saniyeler içinde hesaplayın.
+                </p>
+                <div class="bg-light p-4 border-start border-4 border-primary">
+                    <h6 class="text-primary mb-2">Neden Dijital Navlun?</h6>
+                    <p class="mb-0 small text-muted">
+                        Hesaplama aracı; soğuk zincir ısı kontrolü, ekspres öncelik ve tam kapsamlı yük sigortası gibi operasyonel katsayıları anlık olarak değerlendirir.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="bg-light p-4 p-sm-5 shadow-sm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="navlun-mod" class="form-label fw-semibold">Taşıma Türü</label>
+                            <select id="navlun-mod" class="form-select border-0" style="height: 50px;">
+                                <option value="karayolu">Karayolu Taşımacılığı (Euro 6)</option>
+                                <option value="soguk">Soğuk Zincir (-25°C Frigorifik)</option>
+                                <option value="denizyolu">Denizyolu &amp; Konteyner (FCL/LCL)</option>
+                                <option value="havayolu">Ekspres Havayolu Kargo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="navlun-agirlik" class="form-label fw-semibold">Yük Ağırlığı (kg)</label>
+                            <input type="number" id="navlun-agirlik" class="form-control border-0" style="height: 50px;" value="1000" min="10" max="50000" placeholder="Örn: 1000">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="navlun-mesafe" class="form-label fw-semibold">Güzergah Mesafesi (km)</label>
+                            <input type="number" id="navlun-mesafe" class="form-control border-0" style="height: 50px;" value="1200" min="50" max="15000" placeholder="Örn: 1200">
+                        </div>
+                        <div class="col-md-6 d-flex flex-column justify-content-end pb-2">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" id="navlun-sigorta" checked>
+                                <label class="form-check-label small" for="navlun-sigorta">All-Risk Yük Sigortası (+%8)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="navlun-ekspres">
+                                <label class="form-check-label small" for="navlun-ekspres">Öncelikli Ekspres Teslimat (+%20)</label>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <button type="button" id="navlun-hesapla-btn" class="btn btn-primary w-100 py-3">
+                                <i class="fa fa-calculator me-2"></i>Navlun ve Teslimat Süresini Hesapla
+                            </button>
+                        </div>
+                    </div>
 
+                    <!-- Sonuç Alanı -->
+                    <div id="navlun-sonuc-kutu" class="mt-4 p-4 bg-white border-top border-4 border-primary">
+                        <div class="row text-center g-3">
+                            <div class="col-sm-4">
+                                <small class="text-muted d-block">Tahmini Navlun</small>
+                                <h3 class="text-primary mb-0" id="navlun-fiyat">-</h3>
+                            </div>
+                            <div class="col-sm-4 border-start border-end">
+                                <small class="text-muted d-block">Tahmini Süre</small>
+                                <h4 class="text-dark mb-0 mt-1" id="navlun-sure">-</h4>
+                            </div>
+                            <div class="col-sm-4">
+                                <small class="text-muted d-block">Hizmet Sınıfı</small>
+                                <span class="badge bg-primary mt-2 px-3 py-2" id="navlun-etiket">-</span>
+                            </div>
+                        </div>
+                        <p class="small text-muted text-center mt-3 mb-0" id="navlun-detay"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const modlar = {
+        karayolu: { ad: "Karayolu", taban: 140, kmBasi: 0.42, kgBasi: 0.08, hizKmGun: 650, minGun: 1 },
+        soguk:    { ad: "Soğuk Zincir", taban: 240, kmBasi: 0.62, kgBasi: 0.14, hizKmGun: 600, minGun: 1 },
+        denizyolu:{ ad: "Denizyolu", taban: 320, kmBasi: 0.16, kgBasi: 0.04, hizKmGun: 450, minGun: 4 },
+        havayolu: { ad: "Havayolu", taban: 450, kmBasi: 0.95, kgBasi: 0.55, hizKmGun: 3500, minGun: 1 }
+    };
+
+    function navlunHesapla() {
+        const modKey = document.getElementById("navlun-mod").value;
+        const agirlik = Math.max(10, parseFloat(document.getElementById("navlun-agirlik").value) || 0);
+        const mesafe = Math.max(50, parseFloat(document.getElementById("navlun-mesafe").value) || 0);
+        const sigorta = document.getElementById("navlun-sigorta").checked;
+        const ekspres = document.getElementById("navlun-ekspres").checked;
+
+        const m = modlar[modKey];
+        let tutar = m.taban + (mesafe * m.kmBasi) + (agirlik * m.kgBasi);
+        if (sigorta) tutar *= 1.08;
+        if (ekspres) tutar *= 1.20;
+
+        let gun = Math.max(m.minGun, Math.ceil(mesafe / m.hizKmGun));
+        if (ekspres && gun > 1) gun = Math.max(1, gun - 1);
+
+        const sureMetni = (modKey === "havayolu" && gun <= 1)
+            ? "24 - 48 Saat"
+            : gun + " - " + (gun + 1) + " İş Günü";
+
+        document.getElementById("navlun-fiyat").textContent =
+            Math.round(tutar).toLocaleString("tr-TR") + " $";
+        document.getElementById("navlun-sure").textContent = sureMetni;
+        document.getElementById("navlun-etiket").textContent =
+            m.ad + (ekspres ? " • Ekspres" : "");
+        document.getElementById("navlun-detay").textContent =
+            agirlik.toLocaleString("tr-TR") + " kg yük • " +
+            mesafe.toLocaleString("tr-TR") + " km güzergah" +
+            (sigorta ? " • All-Risk Sigorta Dahil" : " • Standart Taşıma");
+    }
+
+    ["navlun-mod", "navlun-agirlik", "navlun-mesafe", "navlun-sigorta", "navlun-ekspres"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener("input", navlunHesapla);
+            el.addEventListener("change", navlunHesapla);
+        }
+    });
+    const btn = document.getElementById("navlun-hesapla-btn");
+    if (btn) btn.addEventListener("click", navlunHesapla);
+
+    navlunHesapla();
+})();
+</script>
+<!-- Anlık Navlun Hesaplayıcı Bitiş -->
     <!-- Ortak Footer Start -->
     <div class="container-fluid bg-dark text-light footer pt-5 mt-5">
         <div class="container py-4">
